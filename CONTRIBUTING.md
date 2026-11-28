@@ -15,7 +15,7 @@ Puedes hacer un fork de este repositorio en GitHub, mantenerlo allí y hacer cam
 
 Este permiso **no** te deja distribuir el programa ni tus cambios de ninguna otra forma: ni publicar instaladores, ejecutables o versiones modificadas, ni usarlos con fines comerciales.
 
-Al enviar un pull request confirmas que tienes derecho a enviar ese código y aceptas que Roberto Romero Pérez pueda incluirlo en CommandGlass y usarlo, modificarlo y distribuirlo con estas condiciones o con cualquier licencia futura del proyecto. Saldrás en las notas de la versión.
+Al enviar un pull request confirmas que tienes derecho a enviar ese código y aceptas que Roberto Romero Pérez pueda incluirlo en CommandGlass y usarlo, modificarlo y distribuirlo con estas condiciones o con cualquier licencia futura del proyecto. Saldrás en las notas de la versión, en la ventana de Novedades de la app y en la lista de [colaboradores del README](README.md#colaboradores--contributors).
 
 ## Nombre y logo
 
@@ -50,7 +50,7 @@ You may fork this repository on GitHub, keep that fork there and make changes to
 
 This permission does **not** let you distribute the software or your changes in any other way: no publishing installers, binaries or modified versions, and no commercial use.
 
-By submitting a pull request you confirm that you have the right to submit that code, and you agree that Roberto Romero Pérez may include it in CommandGlass and use, modify and distribute it under these terms or under any future license of the project. You'll be credited in the release notes.
+By submitting a pull request you confirm that you have the right to submit that code, and you agree that Roberto Romero Pérez may include it in CommandGlass and use, modify and distribute it under these terms or under any future license of the project. You'll be credited in the release notes, in the app's What's new window and in the [README contributors list](README.md#colaboradores--contributors).
 
 ## Name and logo
 

@@ -530,6 +530,12 @@ function registerIpc() {
     if (isStore) return (openStartupSettings(), null);
     return setOpenAtLogin(on === true);
   });
+  // Ajustes de red de Windows, para marcar como privada la red del tablet. Solo abre la página: no cambia nada.
+  ipcMain.handle('cg:open-network-settings', async (e, kind: unknown) => {
+    if (!fromOurPage(e)) return;
+    const page = kind === 'wifi' ? 'network-wifi' : kind === 'ethernet' ? 'network-ethernet' : 'network-status';
+    await shell.openExternal(`ms-settings:${page}`);
+  });
   ipcMain.handle('cg:open-data-dir', async (e) => {
     if (fromOurPage(e)) await shell.openPath(visibleDataDir(dataDirFor(readChannel())));
   });

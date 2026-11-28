@@ -187,3 +187,13 @@ la especificación de la sesión de telemetría; lo esencial:
   la vista puede hacer scroll. Clases con prefijo `tl-`.
 - **Para probar sin el juego:** `node scripts/fake-telemetry.mjs` y el servidor con
   `CG_TELEMETRY_PORTS=29420`.
+
+## Red del tablet y Novedades (ventana del PC)
+
+- **Red del tablet** (`netcheck/NetworkPicker.tsx`, clases `net-`): debajo del QR. Con una sola red no se elige
+  nada: solo se dice cuál es («Wi-Fi «Casa» · 192.168.1.20»). Con varias, botones con tipo, nombre e IP (el activo
+  como los conmutadores de Mandos); se elige tocando y el QR cambia al momento, sin confirmar. Las VPN llevan la
+  etiqueta «VPN». El único aviso es el del cortafuegos, y solo mientras no hay ningún tablet conectado.
+  Lienzo: https://claude.ai/artifact/PS255xP7gZVmSgvjgeTZit
+- **Novedades** (`whatsNew.tsx`): un `<dialog>` centrado la primera vez que se abre cada versión, con su sección de
+  CHANGELOG.md en el idioma de la app y las gracias a los colaboradores que salen en ella (enlaces a su GitHub).

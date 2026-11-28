@@ -21,6 +21,13 @@
       "port": 8778
     },
     {
+      "name": "sc-master-novedades",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["server/src/main.ts"],
+      "env": { "PORT": "8779", "CG_VERSION": "v0.1.9 beta" },
+      "port": 8779
+    },
+    {
       "name": "client-dev-alt",
       "runtimeExecutable": "node",
       "runtimeArgs": ["client/node_modules/vite/bin/vite.js", "client", "--port", "5174", "--strictPort"],

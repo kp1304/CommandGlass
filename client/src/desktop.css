@@ -271,3 +271,30 @@ code { color: var(--accent); }
   .desk-coffee > .sub { display: none; }
   .desk-screens > .sub { display: none; }
 }
+
+/* Novedades: la primera vez que se abre una versión nueva (whatsNew.tsx). Un panel centrado sobre la ventana. */
+.desk .whats-new {
+  /* .panel pone su propia posición: el diálogo va centrado sobre la ventana. */
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  height: fit-content;
+  width: min(720px, calc(100vw - 48px));
+  max-height: calc(100vh - 96px);
+  padding: 22px 24px;
+  display: none;
+  gap: 16px;
+  color: var(--text);
+  font-size: var(--fs, 15px);
+}
+.desk .whats-new[open] { display: grid; animation: whats-new-in var(--t-enter) var(--ease-out); }
+.whats-new::backdrop { background: rgba(4, 7, 11, 0.72); }
+.whats-new-list { margin: 0; padding: 0 4px 0 0; list-style: none; display: grid; gap: 12px; overflow-y: auto; line-height: 1.45; }
+.whats-new-list li { padding-left: 16px; position: relative; }
+.whats-new-list li::before { content: ''; position: absolute; left: 0; top: 0.6em; width: 6px; height: 6px; background: var(--accent); transform: rotate(45deg); }
+.whats-new-list strong { color: var(--frost); }
+.whats-new-thanks { display: flex; gap: 10px; align-items: flex-start; padding: 12px 14px; background: var(--accent-dim); border: 1px solid var(--accent-edge); border-radius: var(--r-ctl); }
+.whats-new-thanks > svg { flex: none; margin-top: 3px; color: var(--accent); }
+.whats-new-foot { display: flex; justify-content: flex-end; }
+@keyframes whats-new-in { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .desk .whats-new[open] { animation: none; } }

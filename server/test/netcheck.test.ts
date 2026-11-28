@@ -1,25 +1,20 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { resolveInterface } from '../src/netcheck/choice.ts';
-import { addressScope, evaluateFirewall, recommendedInterface, type FirewallProfile, type FirewallRule, type InterfaceInfo } from '../src/netcheck/scan.ts';
+import { buildInterfaces, firewallVerdict, recommendedInterface, type InterfaceInfo } from '../src/netcheck/scan.ts';
 
 const iface = (o: Partial<InterfaceInfo>): InterfaceInfo => ({
   id: o.alias ?? 'x',
   alias: 'x',
-  index: 1,
   description: '',
   kind: 'ethernet',
   hardware: true,
-  displayName: '',
+  network: '',
+  category: 'Private',
   gateway: null,
   metric: null,
   ipv4: '192.168.1.2',
-  network: '',
-  category: 'Private',
-  firewallProfile: 'Private',
-  connectivity: { ipv4: 'Internet', ipv6: 'NoTraffic' },
-  addresses: [],
-  firewall: { verdict: 'unknown', decidingRules: [], byDefault: false },
+  firewall: 'allowed',
   ...o,
 });
 
@@ -37,51 +32,61 @@ test('red recomendada: la tarjeta física con internet, no la VPN aunque tenga m
 test('red guardada: se usa si sigue conectada; si no, la recomendada', () => {
   const wifi = iface({ id: 'wifi', gateway: 'gw', metric: 1 });
   const zt = iface({ id: 'zt', hardware: false });
-  assert.deepEqual(resolveInterface([wifi, zt], 'zt')?.source, 'saved');
+  assert.equal(resolveInterface([wifi, zt], 'zt')?.source, 'saved');
   assert.equal(resolveInterface([wifi, zt], 'zt')?.iface.id, 'zt');
   assert.equal(resolveInterface([wifi], 'zt')?.iface.id, 'wifi');
   assert.equal(resolveInterface([wifi], 'zt')?.source, 'recommended');
   assert.equal(resolveInterface([wifi, zt], null)?.iface.id, 'wifi');
 });
 
-test('cortafuegos: el bloqueo gana, cuentan perfil, protocolo y puerto', () => {
-  const node = 'C:/tools/node.exe';
-  const profile = (name: FirewallProfile['name'], o: Partial<FirewallProfile> = {}): FirewallProfile => ({ name, enabled: true, defaultInbound: 'Block', localRulesApply: true, ...o });
-  const rule = (o: Partial<FirewallRule>): FirewallRule => ({
-    name: 'r',
-    displayName: 'r',
-    enabled: true,
-    direction: 'Inbound',
-    action: 'Allow',
-    profiles: ['Private'],
-    source: '',
-    protocol: 'TCP',
-    localPorts: ['Any'],
-    program: node,
-    remoteAddresses: ['Any'],
-    ...o,
+test('lectura de Windows: PowerShell 5.1 da objetos sueltos en vez de listas de uno', () => {
+  const list = buildInterfaces({
+    profiles: [
+      { index: 7, alias: 'Wi-Fi', network: 'Casa_5G', category: 'Public' },
+      { index: 21, alias: 'ZeroTier One [8056c2e21c]', network: 'Red 3', category: 'Private' },
+    ],
+    // Una sola dirección por red y una sola ruta: así las devuelve ConvertTo-Json a veces.
+    addresses: [
+      { index: 7, address: '169.254.10.2' },
+      { index: 7, address: '192.168.1.20' },
+      { index: 21, address: '10.147.17.4' },
+    ],
+    adapters: [
+      { index: 7, guid: '{W}', description: 'Intel(R) Wi-Fi 6E AX211', hardware: true, virtual: false, media: 'Native 802.11', physicalMedia: 'Native 802.11' },
+      // Algunos drivers de VPN dicen ser hardware: el nombre lo delata.
+      { index: 21, guid: '{Z}', description: 'ZeroTier Virtual Port', hardware: true, virtual: false, media: '802.3', physicalMedia: 'Unspecified' },
+    ],
+    routes: { index: 7, gateway: '192.168.1.1', metric: 0 },
+    ifMetrics: [
+      { index: 7, metric: 35 },
+      { index: 21, metric: 5 },
+    ],
   });
-  const v = (p: FirewallProfile, rules: FirewallRule[]) => evaluateFirewall(p, rules, [node.toUpperCase()], 8777).verdict;
-  const allowPrivate = rule({});
-  const blockPublic = rule({ action: 'Block', profiles: ['Public'] });
-  const portRange = rule({ program: 'Any', localPorts: ['8000-9000'], profiles: ['Domain', 'Private', 'Public'] });
-  assert.equal(v(profile('Private'), [allowPrivate, blockPublic]), 'allowed');
-  assert.equal(v(profile('Public'), [allowPrivate, blockPublic]), 'blocked');
-  assert.equal(v(profile('Public'), [portRange]), 'allowed');
-  assert.equal(v(profile('Public'), [portRange, blockPublic]), 'blocked');
-  assert.equal(v(profile('Private'), [rule({ protocol: 'UDP' })]), 'blocked');
-  assert.equal(v(profile('Private'), [rule({ enabled: false })]), 'blocked');
-  assert.equal(v(profile('Private', { defaultInbound: 'Allow' }), []), 'allowed');
-  assert.equal(v(profile('Public', { enabled: false }), []), 'firewall-off');
-  assert.equal(evaluateFirewall(undefined, [], [], 8777).verdict, 'unknown');
+  const wifi = list.find((i) => i.id === '{W}');
+  const zt = list.find((i) => i.id === '{Z}');
+  assert.deepEqual(
+    { kind: wifi?.kind, hardware: wifi?.hardware, ipv4: wifi?.ipv4, gateway: wifi?.gateway, metric: wifi?.metric, category: wifi?.category },
+    { kind: 'wifi', hardware: true, ipv4: '192.168.1.20', gateway: '192.168.1.1', metric: 35, category: 'Public' },
+  );
+  assert.equal(zt?.hardware, false);
+  assert.equal(zt?.gateway, null);
+  assert.equal(recommendedInterface(list)?.id, '{W}');
+  assert.deepEqual(buildInterfaces({}), []);
 });
 
-test('tipo de dirección', () => {
-  assert.equal(addressScope('192.168.68.108', 'IPv4'), 'private');
-  assert.equal(addressScope('172.20.1.1', 'IPv4'), 'private');
-  assert.equal(addressScope('169.254.3.4', 'IPv4'), 'link-local');
-  assert.equal(addressScope('100.70.0.1', 'IPv4'), 'shared');
-  assert.equal(addressScope('fe80::1%21', 'IPv6'), 'link-local');
-  assert.equal(addressScope('fd00::1', 'IPv6'), 'unique-local');
-  assert.equal(addressScope('2001:db8::1', 'IPv6'), 'global');
+test('cortafuegos: el bloqueo gana; si no hay reglas de CommandGlass, manda la acción por defecto', () => {
+  const fw = [
+    { profile: 2, enabled: true, allowByDefault: false },
+    { profile: 4, enabled: true, allowByDefault: false },
+  ];
+  const privateOnly = { allow: true, profiles: 2 };
+  // La regla que crea Windows al aceptar su aviso en una red pública.
+  const publicToo = { allow: true, profiles: 4 };
+  const blockPublic = { allow: false, profiles: 4 };
+  assert.equal(firewallVerdict('Private', fw, [privateOnly]), 'allowed');
+  assert.equal(firewallVerdict('Public', fw, [privateOnly]), 'blocked');
+  assert.equal(firewallVerdict('Public', fw, [privateOnly, publicToo]), 'allowed');
+  assert.equal(firewallVerdict('Public', fw, [publicToo, blockPublic]), 'blocked');
+  assert.equal(firewallVerdict('Public', [{ profile: 4, enabled: false, allowByDefault: false }], []), 'allowed');
+  assert.equal(firewallVerdict('Public', [], [privateOnly]), 'unknown');
 });

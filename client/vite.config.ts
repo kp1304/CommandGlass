@@ -8,6 +8,8 @@ export default defineConfig({
   plugins: [react()],
   server: {
     port: 5173,
+    // La ventana del PC importa ../CHANGELOG.md (Novedades), que está fuera de client/.
+    fs: { allow: ['..'] },
     proxy: {
       '/api': { target: api, changeOrigin: false },
       '/manifest.webmanifest': api,

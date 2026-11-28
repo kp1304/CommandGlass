@@ -29,7 +29,7 @@ import { hostileNames } from '../store/contacts.ts';
 import { localizeEvent, type Store, type StoredEvent } from '../store/db.ts';
 import { shardInfo } from '../parser/names.ts';
 import type { LiveState } from '../state/reducer.ts';
-// [netcheck] Elegir qué red de este PC va en el QR (server/src/netcheck).
+import { NetworkChoice } from '../netcheck/choice.ts';
 import { handleNetworkApi } from '../netcheck/routes.ts';
 
 const MIME: Record<string, string> = {
@@ -148,8 +148,19 @@ export function startServer({ config, store, tailer, lanUrl, bindings, keys, wik
     return { state: { ...state, shard, missions }, status: tailer.status(), channel };
   }
 
-  // [netcheck] let: la ventana del PC puede cambiar la red del QR sin reiniciar (ver /api/network).
+  // let: la red del QR puede cambiar sin reiniciar (netcheck/choice.ts).
   let pairUrl = `${lanUrl}/?k=${config.pairKey}`;
+  // Red del QR: la elegida en la ventana del PC o la tarjeta física por la que sale internet. Arranca con la IP de
+  // main.ts y la corrige en segundo plano.
+  const network = new NetworkChoice({
+    port: config.port,
+    currentIp: () => new URL(lanUrl).hostname,
+    setLanIp: (ip) => {
+      lanUrl = `http://${ip}:${config.port}`;
+      pairUrl = `${lanUrl}/?k=${config.pairKey}`;
+    },
+  });
+  network.start();
 
   /** Idioma de la interfaz y de los nombres del juego (el que usas en Star Citizen). */
   const gameLang = (): GameLang => getLang();
@@ -208,17 +219,10 @@ export function startServer({ config, store, tailer, lanUrl, bindings, keys, wik
         });
       }
 
-      // [netcheck] Qué red de este PC va en el QR. Solo desde este PC.
+      // Qué red de este PC va en el QR. Solo desde este PC.
       if (path === '/api/network') {
         if (!isLoopback(req)) return json(res, 403, { error: tx('Solo desde este PC', 'Only from this PC') });
-        return await handleNetworkApi(req, res, {
-          port: config.port,
-          currentIp: () => new URL(lanUrl).hostname,
-          setLanIp: (ip) => {
-            lanUrl = `http://${ip}:${config.port}`;
-            pairUrl = `${lanUrl}/?k=${config.pairKey}`;
-          },
-        });
+        return await handleNetworkApi(req, res, url, network);
       }
 
       // Informe de diagnóstico para mandarlo por correo si algo falla. Solo desde este PC: puede llevar el Game.log.

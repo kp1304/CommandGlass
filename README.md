@@ -126,6 +126,16 @@ Sí: shard, ubicación, jurisdicciones y zonas, saltos cuánticos, nave en la qu
 
 No: kills a pie y saldo de aUEC (CIG los quitó del log a finales de 2025). Los `<Actor Death>` de 2025 se siguen importando del historial.
 
+## Colaboradores / Contributors
+
+Gracias a quienes han mejorado CommandGlass con su código. Cada aportación sale también en las notas de su versión y en la ventana de Novedades de la app. ¿Quieres colaborar? Mira [CONTRIBUTING.md](CONTRIBUTING.md).
+
+Thanks to everyone who has improved CommandGlass with their code. Each contribution is also credited in its version's release notes and in the app's What's new window. Want to contribute? See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+| Colaborador · Contributor | Aportación · Contribution | Versión · Version |
+| --- | --- | --- |
+| [@kp1304](https://github.com/kp1304) | Elegir la red del QR del tablet y avisar si el cortafuegos no le deja entrar · Choosing the tablet QR's network and warning when the firewall blocks it ([#1](https://github.com/robertogeek/CommandGlass/pull/1)) | 0.1.9 |
+
 ## Licencia / License
 
 Copyright © 2026 Roberto Romero Pérez. Con la licencia [PolyForm Strict 1.0.0](LICENSE.md): puedes usar CommandGlass gratis y sin fines comerciales, pero no venderlo, redistribuirlo ni publicar versiones modificadas o basadas en su código. Para colaborar sí puedes hacer un fork y cambios, solo para proponerlos con un pull request: lo explica [CONTRIBUTING.md](CONTRIBUTING.md). El nombre CommandGlass y su logo son de Roberto Romero Pérez y no se pueden usar en otros programas. Las librerías de terceros mantienen sus propias licencias.

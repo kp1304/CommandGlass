@@ -1,48 +1,56 @@
-/* Red del tablet (ventana del PC): mismo lenguaje que .desk-conn y .desk-screens de desktop.css. */
-/* La columna no crece con el texto del desplegable: el panel es estrecho y los nombres de red, largos. */
-.netpick { grid-template-columns: minmax(0, 1fr); min-width: 0; }
-.netpick-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-.netpick-select { flex: 1 1 220px; width: 0; min-width: 0; min-height: 38px; font-size: var(--fs); }
-.netpick .chip { min-height: 38px; text-transform: none; letter-spacing: 0.02em; flex: none; }
-.netpick-refresh { padding-inline: 10px; }
-/* Confirmar apagado cuando no hay nada que cambiar (desktop.css no tiene estilo para chips desactivados). */
-.netpick .chip:disabled { opacity: 0.45; cursor: default; box-shadow: none; }
+/* Red del tablet (ventana del PC): mismo lenguaje que .desk-pair-foot, .chip y .desk-sublabel de desktop.css. */
 
-.netpick-facts {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  gap: 4px 14px;
-  margin: 2px 0 0;
-  font-size: var(--fs);
-}
-.netpick-facts dt { color: var(--muted); }
-.netpick-facts dd { margin: 0; color: var(--frost); overflow-wrap: anywhere; }
-.netpick-facts svg { vertical-align: -2px; }
+/* Una sola red: cuál es y una línea de ayuda. */
+.net-one { display: grid; gap: 3px; min-width: 0; }
+.net-one-name { display: flex; align-items: center; gap: 8px; color: var(--frost); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.net-one-name svg { flex: none; color: var(--accent); }
 
-.netpick-ok { color: var(--green); }
-.netpick-warn { color: var(--amber); }
-
-.netpick-problems { display: grid; gap: 6px; margin: 2px 0 0; padding: 0; list-style: none; font-size: var(--fs); }
-.netpick-problems li { display: flex; align-items: flex-start; gap: 8px; color: var(--amber); }
-.netpick-problems li svg { flex: none; margin-top: 2px; }
-
-/* Compacto: una línea de estado y «Detalles» cerrado, para que el panel del tablet quepa sin scroll (el QR encoge). */
-.netpick-status { display: flex; align-items: center; gap: 10px; font-size: var(--fs); min-width: 0; }
-.netpick-status > span { flex: 1; min-width: 0; }
-.netpick-status svg { vertical-align: -3px; }
-.netpick-toggle {
-  flex: none;
-  display: inline-flex; align-items: center; gap: 4px;
-  padding: 4px 8px;
-  border: 1px solid var(--seam); border-radius: var(--r-ctl);
-  background: none; color: var(--muted);
-  font: 500 13px/1 var(--display); letter-spacing: 0.06em; text-transform: uppercase;
+/* Varias redes: botones con tipo, nombre e IP; el activo como los conmutadores de Mandos. */
+.net-pick { display: grid; gap: 8px; font-size: var(--fs); }
+.net-pick-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.net-pick-head .desk-sublabel { margin: 0; }
+.net-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 6px; }
+.net-option {
+  min-height: 64px;
+  min-width: 0;
+  padding: 8px 10px;
+  display: flex; flex-direction: column; align-items: flex-start; gap: 3px;
+  text-align: left;
+  background: var(--cell);
+  border: 1px solid var(--seam);
+  border-radius: var(--r-ctl);
+  color: var(--text);
+  font: inherit;
   cursor: pointer;
+  transition: background var(--t-state) var(--ease-out), border-color var(--t-state) var(--ease-out);
 }
-.netpick-toggle:hover { color: var(--frost); border-color: var(--seam-hi); }
-/* Abierto, no puede empujar el panel fuera de la ventana: si no cabe, desplaza solo esta parte. */
-.netpick-details { display: grid; gap: 8px; max-height: 26vh; overflow-y: auto; padding-right: 4px; }
+.net-option:hover:not(:disabled) { background: var(--cell-hi); border-color: var(--seam-hi); }
+.net-option:active:not(:disabled) { transform: scale(0.97); transition-duration: var(--t-press); }
+.net-option.on { background: var(--accent-dim); border-color: var(--accent-edge); color: var(--frost); box-shadow: inset 0 -2px 0 var(--accent); }
+.net-option:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.net-option.missing { background: none; border-style: dashed; color: var(--muted); cursor: default; }
+.net-option.missing .net-option-ip { color: var(--amber); }
+.net-option-kind { display: flex; align-items: center; gap: 6px; font: 600 14px/1.1 var(--display); letter-spacing: 0.06em; text-transform: uppercase; }
+.net-option-name { max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.net-option-ip { color: var(--muted); font-size: 0.93em; }
+.net-tag { padding: 2px 5px; border: 1px solid var(--seam-hi); border-radius: var(--r-tag); font-size: 11px; color: var(--muted); }
 
-@media (max-height: 960px) {
-  .netpick-intro { display: none; }
+/* Aviso del cortafuegos: lo único que puede impedir conectar y que se arregla desde este PC. */
+.net-alert {
+  display: grid; gap: 12px;
+  padding: 14px 16px;
+  font-size: var(--fs);
+  background: color-mix(in srgb, var(--amber) 8%, transparent);
+  border: 1px solid color-mix(in srgb, var(--amber) 50%, transparent);
+  border-radius: var(--r-ctl);
+}
+.net-alert-text { display: flex; gap: 10px; align-items: flex-start; }
+.net-alert-text > svg { flex: none; margin-top: 2px; color: var(--amber); }
+.net-alert-title { color: var(--frost); }
+.net-alert-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.net-alert .spin { animation: desk-spin 1s linear infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .net-option, .net-option:active:not(:disabled) { transition: none; transform: none; }
+  .net-alert .spin { animation: none; }
 }

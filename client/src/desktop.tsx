@@ -13,8 +13,8 @@ import madeByCommunity from './assets/made-by-the-community.png';
 import { hhmm } from './format.ts';
 import { LangProvider, LangSwitch, useLang } from './lang.tsx';
 import { startClientLog } from './clientLog.ts';
-// [netcheck] Elegir qué red de este PC va en el QR.
 import { NetworkPicker } from './netcheck/NetworkPicker.tsx';
+import { WhatsNew } from './whatsNew.tsx';
 
 startClientLog('ventana del PC');
 
@@ -59,6 +59,8 @@ interface Bridge {
   toggleScreen?(id: number): Promise<{ ok: boolean; message?: string }>;
   onScreens?(cb: (s: ScreenInfo[]) => void): () => void;
   onUpdate?(cb: (s: UpdateState) => void): () => void;
+  /** Ajustes de red de Windows, para marcar la red como privada (desde la 0.1.9). */
+  openNetworkSettings?(kind: 'wifi' | 'ethernet' | 'other'): Promise<void>;
 }
 
 type UpdateState =
@@ -296,6 +298,7 @@ function Desktop() {
 
   return (
     <div className="desk">
+      {info && <WhatsNew version={info.version} />}
       <header className="desk-head">
         <img className="org-logo" src={logo} alt="Space Cowboys" width={64} height={54} />
         <div>
@@ -353,15 +356,18 @@ function Desktop() {
               </span>
             </li>
           </ol>
-          <div className="desk-pair-foot">
-            <span className="faint">{t('El tablet tiene que estar en la misma wifi que este PC.', 'The tablet must be on the same Wi-Fi as this PC.')}</span>
-            {info && (
-              <button className="chip" onClick={copy}>
-                <Copy size={15} aria-hidden /> {copied ? t('Enlace copiado', 'Link copied') : t('Copiar enlace', 'Copy link')}
-              </button>
-            )}
-          </div>
-          <NetworkPicker />
+          <NetworkPicker
+            devices={devices.length}
+            pairUrl={info?.pairUrl}
+            openSettings={bridge?.openNetworkSettings ? (kind) => void bridge.openNetworkSettings?.(kind) : undefined}
+            copy={
+              info && (
+                <button className="chip" onClick={copy}>
+                  <Copy size={15} aria-hidden /> {copied ? t('Enlace copiado', 'Link copied') : t('Copiar enlace', 'Copy link')}
+                </button>
+              )
+            }
+          />
           <div className="desk-conn" aria-label={t('Conectados ahora', 'Connected now')}>
             <div className="desk-sublabel">{t('Conectados ahora', 'Connected now')}</div>
             {devices.length === 0 ? (

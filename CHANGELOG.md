@@ -9,6 +9,20 @@ Este archivo es la fuente de las notas de las dos. Cada versión lleva su parte 
 flujo `Instalador de Windows` copia la sección de la etiqueta (`v0.1.3-beta` → `## 0.1.3-beta`) en la release.
 Lo que se vaya haciendo se apunta en la versión «en desarrollo» de arriba.
 
+Si un cambio viene de un colaborador, su punto acaba con el enlace a su perfil y a su pull request
+(`[@usuario](https://github.com/usuario) ([#N](…/pull/N))`): la ventana de Novedades de la app le da las gracias
+y sale en la lista de colaboradores del README.
+
+## 0.1.9-beta (en desarrollo)
+
+- **El QR va a la red buena.** Si tu PC tiene varias redes (wifi y cable, o una VPN como ZeroTier o Tailscale), el QR ya no sale con la que no toca: usa la tarjeta del PC por la que sale internet. Si hay más de una, debajo del QR eliges otra con un toque y el QR cambia al momento. Si el cortafuegos de Windows no deja entrar al tablet (por ejemplo, porque la red está como pública), lo avisa y te lleva a los ajustes. Idea y primera versión de [@kp1304](https://github.com/kp1304) ([#1](https://github.com/robertogeek/CommandGlass/pull/1)).
+- **Novedades**: la primera vez que abres una versión nueva, la ventana del PC te cuenta qué ha cambiado y quién ha colaborado.
+
+**English**
+
+- **The QR uses the right network.** If your PC has several networks (Wi-Fi and cable, or a VPN like ZeroTier or Tailscale), the QR no longer picks the wrong one: it uses the PC's adapter that has internet. If there's more than one, you can pick another one under the QR with a tap and the QR changes right away. If Windows Firewall won't let the tablet in (for example, because the network is set as public), it tells you and takes you to the settings. Idea and first version by [@kp1304](https://github.com/kp1304) ([#1](https://github.com/robertogeek/CommandGlass/pull/1)).
+- **What's new**: the first time you open a new version, the PC window tells you what changed and who contributed.
+
 ## 0.1.8-beta — 2026-11-23
 
 - **Juego en otro idioma: ahora sí se ve cuándo subes a una nave.** El arreglo de la 0.1.7 no llegaba a quien ya tenía la app instalada: los textos del juego se quedaban guardados de la versión anterior, sin los nuevos. Ahora se vuelven a leer y el historial se procesa de nuevo.
