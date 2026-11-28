@@ -1,0 +1,16 @@
+/* Botón de pantalla completa: mismo marco que el selector de idioma (.lang-switch) para que encaje en la cabecera. */
+.fullscreen-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 40px;
+  min-height: 36px;
+  margin-right: 8px;
+  border: 1px solid var(--seam-hi);
+  border-radius: var(--r-ctl);
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+}
+.fullscreen-btn.on { background: var(--accent-dim); color: var(--accent); }
+.fullscreen-btn:active { transform: scale(0.95); }

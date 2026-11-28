@@ -15,9 +15,12 @@ import { AlertCenter } from './components/AlertCenter.tsx';
 import { LangProvider } from './lang.tsx';
 import { LiveProvider } from './live.tsx';
 import { startClientLog } from './clientLog.ts';
+import { startFullscreenKeeper } from './fullscreen/fullscreen.ts'; // [pantalla completa]
 
 // Navegador, pantalla y errores de la interfaz al registro del PC (para el informe de diagnóstico).
 startClientLog('tablet');
+// [pantalla completa] Si se dejó activada, vuelve al primer toque tras recargar (también en Mandos, que no tiene cabecera).
+startFullscreenKeeper();
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

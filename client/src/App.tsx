@@ -1,6 +1,7 @@
 import { Activity, Archive, Coins, FileCheck, FileText, Gamepad2, MapIcon, MapPin, Radar, Rocket, ScrollText, Server, ShieldAlert, ShieldCheck, Swords, Timer, UserRound, Users, type LucideIcon } from 'lucide-react';
 import { useEffect, useState, type ReactNode } from 'react';
 import { Emblem } from './components/Emblem.tsx';
+import { FullscreenButton } from './fullscreen/FullscreenButton.tsx'; // [pantalla completa]
 import logo from './assets/space-cowboys.png';
 import { duration, hhmm } from './format.ts';
 import { LangSwitch, useLang } from './lang.tsx';
@@ -150,6 +151,7 @@ function TopBar({ title }: { title: string }) {
       </div>
       <h1 className="title">{title}</h1>
       <div className="topbar-status">
+        <FullscreenButton /> {/* [pantalla completa] */}
         <LangSwitch />
         {snapshot?.channel && snapshot.channel !== 'LIVE' && <span className="pill channel-pill">{snapshot.channel}</span>}
         <span className="pill"><span className={`dot ${dot}`} /> {text}</span>
