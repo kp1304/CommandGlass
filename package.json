@@ -3,6 +3,7 @@
   "productName": "CommandGlass",
   "version": "0.1.8-beta",
   "private": true,
+  "license": "SEE LICENSE IN LICENSE.md",
   "description": "CommandGlass: tu mobiGlas para Star Citizen. Lee Game.log y lo muestra en el tablet.",
   "author": "Space Cowboys",
   "type": "module",
