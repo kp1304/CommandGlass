@@ -13,7 +13,7 @@ Si un cambio viene de un colaborador, su punto acaba con el enlace a su perfil y
 (`[@usuario](https://github.com/usuario) ([#N](…/pull/N))`): la ventana de Novedades de la app le da las gracias
 y sale en la lista de colaboradores del README.
 
-## 0.1.9-beta (en desarrollo)
+## 0.1.9-beta — 2026-11-28
 
 - **El QR va a la red buena.** Si tu PC tiene varias redes (wifi y cable, o una VPN como ZeroTier o Tailscale), el QR ya no sale con la que no toca: usa la tarjeta del PC por la que sale internet. Si hay más de una, debajo del QR eliges otra con un toque y el QR cambia al momento. Si el cortafuegos de Windows no deja entrar al tablet (por ejemplo, porque la red está como pública), lo avisa y te lleva a los ajustes. Idea y primera versión de [@kp1304](https://github.com/kp1304) ([#1](https://github.com/robertogeek/CommandGlass/pull/1)).
 - **Novedades**: la primera vez que abres una versión nueva, la ventana del PC te cuenta qué ha cambiado y quién ha colaborado.
