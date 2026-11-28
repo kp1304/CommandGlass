@@ -13,6 +13,8 @@ import madeByCommunity from './assets/made-by-the-community.png';
 import { hhmm } from './format.ts';
 import { LangProvider, LangSwitch, useLang } from './lang.tsx';
 import { startClientLog } from './clientLog.ts';
+// [netcheck] Elegir qué red de este PC va en el QR.
+import { NetworkPicker } from './netcheck/NetworkPicker.tsx';
 
 startClientLog('ventana del PC');
 
@@ -359,6 +361,7 @@ function Desktop() {
               </button>
             )}
           </div>
+          <NetworkPicker />
           <div className="desk-conn" aria-label={t('Conectados ahora', 'Connected now')}>
             <div className="desk-sublabel">{t('Conectados ahora', 'Connected now')}</div>
             {devices.length === 0 ? (

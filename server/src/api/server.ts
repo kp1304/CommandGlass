@@ -29,6 +29,8 @@ import { hostileNames } from '../store/contacts.ts';
 import { localizeEvent, type Store, type StoredEvent } from '../store/db.ts';
 import { shardInfo } from '../parser/names.ts';
 import type { LiveState } from '../state/reducer.ts';
+// [netcheck] Elegir qué red de este PC va en el QR (server/src/netcheck).
+import { handleNetworkApi } from '../netcheck/routes.ts';
 
 const MIME: Record<string, string> = {
   '.html': 'text/html; charset=utf-8',
@@ -146,7 +148,8 @@ export function startServer({ config, store, tailer, lanUrl, bindings, keys, wik
     return { state: { ...state, shard, missions }, status: tailer.status(), channel };
   }
 
-  const pairUrl = `${lanUrl}/?k=${config.pairKey}`;
+  // [netcheck] let: la ventana del PC puede cambiar la red del QR sin reiniciar (ver /api/network).
+  let pairUrl = `${lanUrl}/?k=${config.pairKey}`;
 
   /** Idioma de la interfaz y de los nombres del juego (el que usas en Star Citizen). */
   const gameLang = (): GameLang => getLang();
@@ -202,6 +205,19 @@ export function startServer({ config, store, tailer, lanUrl, bindings, keys, wik
           status: tailer.status(),
           // La configuración inicial no termina hasta que hay un token de UEX válido.
           uexConfigured: uex.configured,
+        });
+      }
+
+      // [netcheck] Qué red de este PC va en el QR. Solo desde este PC.
+      if (path === '/api/network') {
+        if (!isLoopback(req)) return json(res, 403, { error: tx('Solo desde este PC', 'Only from this PC') });
+        return await handleNetworkApi(req, res, {
+          port: config.port,
+          currentIp: () => new URL(lanUrl).hostname,
+          setLanIp: (ip) => {
+            lanUrl = `http://${ip}:${config.port}`;
+            pairUrl = `${lanUrl}/?k=${config.pairKey}`;
+          },
         });
       }
 

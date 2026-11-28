@@ -20,6 +20,7 @@ import { getSetting } from './store/economy.ts';
 import { readUexToken } from './store/uexToken.ts';
 import { UexMarket } from './game/uex.ts';
 import { GameTelemetry } from './game/telemetry.ts';
+import { initialLanIp } from './netcheck/choice.ts';
 
 // Registro en data/logs/commandglass.log (va en el informe de diagnóstico).
 setupLog(DATA_DIR);
@@ -84,7 +85,8 @@ try {
   console.warn(`Controles: no disponibles (${(err as Error).message})`);
 }
 
-const lanIp = pickLanIp();
+// [netcheck] La red elegida en la ventana del PC o la tarjeta física recomendada; si no, la de siempre.
+const lanIp = (await initialLanIp(config.port)) ?? pickLanIp();
 const lanUrl = `http://${lanIp}:${config.port}`;
 // Datos de misiones de la Star Citizen Wiki (facción, reputación, recompensa): se descargan en segundo plano.
 const wiki = new WikiMissions(DATA_DIR);

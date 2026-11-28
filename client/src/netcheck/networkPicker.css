@@ -1,0 +1,48 @@
+/* Red del tablet (ventana del PC): mismo lenguaje que .desk-conn y .desk-screens de desktop.css. */
+/* La columna no crece con el texto del desplegable: el panel es estrecho y los nombres de red, largos. */
+.netpick { grid-template-columns: minmax(0, 1fr); min-width: 0; }
+.netpick-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.netpick-select { flex: 1 1 220px; width: 0; min-width: 0; min-height: 38px; font-size: var(--fs); }
+.netpick .chip { min-height: 38px; text-transform: none; letter-spacing: 0.02em; flex: none; }
+.netpick-refresh { padding-inline: 10px; }
+/* Confirmar apagado cuando no hay nada que cambiar (desktop.css no tiene estilo para chips desactivados). */
+.netpick .chip:disabled { opacity: 0.45; cursor: default; box-shadow: none; }
+
+.netpick-facts {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 4px 14px;
+  margin: 2px 0 0;
+  font-size: var(--fs);
+}
+.netpick-facts dt { color: var(--muted); }
+.netpick-facts dd { margin: 0; color: var(--frost); overflow-wrap: anywhere; }
+.netpick-facts svg { vertical-align: -2px; }
+
+.netpick-ok { color: var(--green); }
+.netpick-warn { color: var(--amber); }
+
+.netpick-problems { display: grid; gap: 6px; margin: 2px 0 0; padding: 0; list-style: none; font-size: var(--fs); }
+.netpick-problems li { display: flex; align-items: flex-start; gap: 8px; color: var(--amber); }
+.netpick-problems li svg { flex: none; margin-top: 2px; }
+
+/* Compacto: una línea de estado y «Detalles» cerrado, para que el panel del tablet quepa sin scroll (el QR encoge). */
+.netpick-status { display: flex; align-items: center; gap: 10px; font-size: var(--fs); min-width: 0; }
+.netpick-status > span { flex: 1; min-width: 0; }
+.netpick-status svg { vertical-align: -3px; }
+.netpick-toggle {
+  flex: none;
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 4px 8px;
+  border: 1px solid var(--seam); border-radius: var(--r-ctl);
+  background: none; color: var(--muted);
+  font: 500 13px/1 var(--display); letter-spacing: 0.06em; text-transform: uppercase;
+  cursor: pointer;
+}
+.netpick-toggle:hover { color: var(--frost); border-color: var(--seam-hi); }
+/* Abierto, no puede empujar el panel fuera de la ventana: si no cabe, desplaza solo esta parte. */
+.netpick-details { display: grid; gap: 8px; max-height: 26vh; overflow-y: auto; padding-right: 4px; }
+
+@media (max-height: 960px) {
+  .netpick-intro { display: none; }
+}
