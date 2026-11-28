@@ -125,3 +125,9 @@ La sección **Mandos** convierte el iPad en una botonera: cada botón pulsa en e
 Sí: shard, ubicación, jurisdicciones y zonas, saltos cuánticos, nave en la que vas (canal de comunicaciones), naves destruidas con autor y motivo, contratos y objetivos, recompensas, compras, heridas y cama médica, delitos, grupo y tripulación, muertes propias.
 
 No: kills a pie y saldo de aUEC (CIG los quitó del log a finales de 2025). Los `<Actor Death>` de 2025 se siguen importando del historial.
+
+## Licencia / License
+
+Copyright © 2026 Roberto Romero Pérez. Con la licencia [PolyForm Strict 1.0.0](LICENSE.md): puedes usar CommandGlass gratis y sin fines comerciales, pero no venderlo, redistribuirlo ni publicar versiones modificadas o basadas en su código. Para colaborar sí puedes hacer un fork y cambios, solo para proponerlos con un pull request: lo explica [CONTRIBUTING.md](CONTRIBUTING.md). El nombre CommandGlass y su logo son de Roberto Romero Pérez y no se pueden usar en otros programas. Las librerías de terceros mantienen sus propias licencias.
+
+Copyright © 2026 Roberto Romero Pérez. Licensed under [PolyForm Strict 1.0.0](LICENSE.md): you may use CommandGlass for free for noncommercial purposes, but you may not sell it, redistribute it, or publish modified versions or works based on its code. To contribute, you may fork it and make changes, only to propose them through a pull request: see [CONTRIBUTING.md](CONTRIBUTING.md). The CommandGlass name and logo belong to Roberto Romero Pérez and may not be used for other software. Third-party libraries keep their own licenses.
