@@ -1,5 +1,24 @@
 Required Notice: Copyright (c) 2026 Roberto Romero Pérez (https://github.com/robertogeek)
 
+## Additional Permission: Contributions
+
+In addition to the PolyForm Strict License 1.0.0 below, the licensor grants you permission to fork this repository on GitHub, keep that fork on GitHub, and make changes to the software, solely in order to:
+
+1. propose those changes for inclusion in the official CommandGlass repository (<https://github.com/robertogeek/CommandGlass>) through a pull request; and
+2. build, run and test those changes on your own computers while you prepare that contribution.
+
+This permission does not allow you to distribute the software or your changes in any other way, including publishing installers, binaries or modified versions, or using them for any commercial purpose.
+
+By submitting a pull request, you confirm that you have the right to submit your contribution, and you agree that the licensor may include it in CommandGlass and use, modify and distribute it under these terms or under any future license of the project.
+
+## Name and Logo
+
+The name "CommandGlass" and its logo belong to the licensor. These terms do not grant any right to use them, and you may not use them to name or promote any other software.
+
+A Spanish version of this Additional Permission and of the Name and Logo section is in [CONTRIBUTING.md](CONTRIBUTING.md). If the two versions differ, this English version applies.
+
+---
+
 # PolyForm Strict License 1.0.0
 
 <https://polyformproject.org/licenses/strict/1.0.0>
