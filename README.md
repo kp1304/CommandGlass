@@ -38,6 +38,7 @@ Requisitos: Node.js 24 o superior.
 
 ```powershell
 npm run setup     # instala dependencias y compila la interfaz
+npm run desktop   # compila y abre la ventana del PC (sin instalar)
 npm start         # arranca el servidor (o doble clic en "CommandGlass.cmd")
 ```
 
@@ -105,6 +106,7 @@ La sección **Mandos** convierte el iPad en una botonera: cada botón pulsa en e
 
 | Comando | Qué hace |
 |---|---|
+| `npm run desktop` | Compila y abre la ventana del PC sin instalar nada |
 | `npm start` | Servidor + lector en vivo |
 | `npm run import` | Importa o completa el historial de `logbackups/` |
 | `npm run stats` | Resumen de la base de datos (para comprobar el parser) |
